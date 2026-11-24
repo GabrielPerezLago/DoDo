@@ -1,0 +1,9 @@
+services:
+  dodo:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - "./:/var/www"
+    env_file:
+      - .env
