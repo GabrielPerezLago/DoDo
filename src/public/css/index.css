@@ -1,0 +1,14 @@
+:root
+{
+    --primary-color: #111522;
+    --secondary-color: #303d59
+}
+
+
+body {
+    background-color: var(--primary-color) !important;
+}
+
+header  {
+    background-color: var(--secondary-color);
+}
