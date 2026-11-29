@@ -1,7 +1,10 @@
 :root
 {
-    --primary-color: #111522;
-    --secondary-color: #303d59
+    --primary-color: #15162B;
+    --secondary-color: #292D54;
+
+    --text-color: #E7EAF5;
+    --text-color-hover: #a6b6e8;
 }
 
 
@@ -10,5 +13,46 @@ body {
 }
 
 header  {
-    background-color: var(--secondary-color);
+    background-color: var(--secondary-color) !important;
+}
+
+.header-container
+{
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.nav-item {
+    text-decoration: none;
+    font-size: large;
+    color: var(--text-color);
+}
+
+.nav-item:hover
+{
+    color: var(--text-color-hover);
+    scale: 1.05;
+    transition: all 0.2s ease-out;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    text-decoration: none;
+}
+
+text-white {
+    color: var(--text-color) !important;
+}
+
+.center-panel {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

@@ -1,3 +1,17 @@
+<?php
+
+ob_start();
+    require_once __DIR__ . "/../vendor/autoload.php";
+    require_once __DIR__ . "/../src/pages/Router.php";
+    use src\pages\Router;
+
+    $router = new Router();
+
+
+    $page = '/proyect';
+
+?>
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -8,39 +22,18 @@
     <title>DoDo</title>
 </head>
 <body>
-    <header>
+    <header class="header-container p-4 text-white">
         <h1>
             DoDo
         </h1>
-        <nav class="p-2">
-            <a href=""></a>
-            <a href=""></a>
-            <a href=""></a>
-            <a href=""></a>
-            <a href=""></a>
+        <nav class="navigation sp-2 mx-2">
+            <a href="" class="nav-item">Inicio</a>
+            <a href="" class="nav-item">Proyectos</a>
+            <a href="" class="nav-item">Login</a>
         </nav>
     </header>
     <main class="">
-        <section class="row p-5">
-            <section class="col-3 border border-secondary rounded p-2">
-                <h4 class="text-center">Idea</h4>
-                <div class="border border-secondary rounded h-80 p-2">
-
-                </div>
-            </section>
-            <section class="col-3 border border-warning rounded p-2">
-                <h4>To Do</h4>
-                <div class="border border-warning rounded p-2">
-
-                </div>
-            </section>
-            <section class="col-3 border border-primary rounded p-2">
-                <h4>Doing</h4>
-            </section>
-            <section class="col-3 border border-success rounded p-2">
-                <h4>Done</h4>
-            </section>
-        </section>
+        <?php echo  $router->go($page); ?>
     </main>
 </body>
 </html>
