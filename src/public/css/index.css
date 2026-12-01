@@ -56,3 +56,18 @@ text-white {
     justify-content: center;
     align-items: center;
 }
+
+.flex-center
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.color-text {
+    color: var(--text-color) !important;
+}

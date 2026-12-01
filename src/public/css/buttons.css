@@ -1,0 +1,6 @@
+.btn-add-secondary {
+    background-color: transparent !important;
+    border-radius: 1rem;
+    border: 0.5rem solid gray;
+    padding: 0.5rem;
+}
