@@ -45,6 +45,25 @@ class UserController
 
     }
 
+    public function register(string $name, string $email, string $password)
+    {
+        $user = self::$model->findByEmail($email);
+        if ($user !== []) return;
+
+        $user = self::$model
+            ->createAndGet($name, $email, $password);
+        if (is_null($user)) return;
+
+        session_status() === PHP_SESSION_NONE
+            ? session_start()
+            : session_regenerate_id(true);
+
+        $_SESSION['rol'] = $user['rol'];
+        $_SESSION['email'] = $user['email'];
+        $_SESSION['user_id'] = $user['_id'];
+        $_SESSION['username'] = $user['name'];
+    }
+
 
     private static function isEmailValid(string $email): bool
     {

@@ -19,7 +19,7 @@ class Router
     {
         $filter = self::doFilter($path);
 
-        if ($filter) $path = '/proyect';
+        if ($filter) $path = $filter;
 
         $direction = trim($this->routes[$path]);
 

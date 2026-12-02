@@ -1,9 +1,11 @@
+@import url(form.css);
 :root
 {
-    --primary-color: #15162B;
-    --secondary-color: #292D54;
-
-    --text-color: #E7EAF5;
+    --primary-color: #000000;
+    --secondary-color: #1d1d1d;
+    --tertiary-color: #ff5b01;
+    --tertiary-color-hover: #76300b;
+    --text-color: #f6b890;
     --text-color-hover: #a6b6e8;
 }
 
@@ -13,6 +15,10 @@ body {
 }
 
 header  {
+    background-color: var(--secondary-color) !important;
+}
+
+.bg-this-secondary {
     background-color: var(--secondary-color) !important;
 }
 
@@ -46,7 +52,7 @@ header  {
     text-decoration: none;
 }
 
-text-white {
+.text-white {
     color: var(--text-color) !important;
 }
 
@@ -70,4 +76,24 @@ text-white {
 
 .color-text {
     color: var(--text-color) !important;
+}
+
+.btn-this-primary
+{
+    background-color: var(--tertiary-color);
+    border-radius: 2rem;
+    padding: 0.5rem 1.5rem;
+    color: white;
+}
+
+.btn-this-primary:hover
+{
+    background-color: var(--tertiary-color-hover) !important;
+    scale: 1.05;
+    color: var(--text-color) !important;
+    transition: all 0.2s ease-out;
+}
+
+.pointer {
+    cursor: pointer;
 }

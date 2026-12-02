@@ -5,11 +5,15 @@ ob_start();
     require_once __DIR__ . "/../src/pages/Router.php";
     use src\pages\Router;
 
+    if (session_status() !== PHP_SESSION_NONE)
+        $page = "/login";
+    else if (!isset($_GET['page']) || empty($_GET['page']))
+        $page = "/login";
+    else
+        $page = $_GET['page'];
+
+
     $router = new Router();
-
-
-    $page = '/proyect';
-
 ?>
 
 <!doctype html>
@@ -33,7 +37,7 @@ ob_start();
         </nav>
     </header>
     <main class="">
-        <?php echo  $router->go('/proyect'); ?>
+        <?php echo  $router->go($page); ?>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
