@@ -8,7 +8,7 @@ use MongoDB\Database;
 
 class MongoConnect
 {
-    private static ?Client $client;
+    private static ?Client $client = null;
 
     public static function db(): Database
     {

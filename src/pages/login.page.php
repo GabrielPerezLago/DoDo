@@ -1,6 +1,56 @@
+
 <?php
-    if ($_SERVER['REQUEST_METHOD'] == 'POST')
+    use App\Controllers\UserController;
+    $controller = new UserController();
+
+    $errors = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST')
     {
+        $type = $_POST['type'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $name = $_POST['name'] ?? '';
+
+
+        if (!in_array($type, ['login', 'register'], true))
+            $errors['action'] = 'Accion no permitida';
+
+        if (empty($errors) && $type === 'register')
+        {
+            if ($name === '')
+                $errors['name'] = 'Nombre es requerido';
+            if ($email === '')
+                $errors['email'] = 'Email es obligatorio';
+            if ($password === '')
+                $errors['password'] = 'La Contraseña es requerida';
+
+            if (!empty($errors)) return;
+
+            $errors['register'] = $controller->register($name, $email, $password);
+
+
+        }
+        else if (empty($errors) && $type === 'login')
+        {
+            if ($email === '')
+                $errors['email'] = 'Email es obligatorio';
+            if ($password === '')
+                $errors['password'] = 'La contraseña es requerida';
+            echo count($errors);
+            if (!empty($errors)) return;
+
+            $user = $controller->login($email, $password);
+
+            if($user !== null)
+                $errors['login'] = $user;
+        }
+    }
+
+    if (empty($errors) && (isset($_SESSION['email']) && $_SESSION['email'] !== '' )) {
+        echo $_SESSION['name'] ?? 'Invitado';
+        header('Location:?page=/');
+        exit();
     }
 ?>
 
@@ -21,5 +71,13 @@
             Registrarse
         </button>
     </form>
+    <?php
+    if (!empty($errors)) {
+        foreach ($errors as $error => $value) {
+            echo $value;
+        }
+    }
+    ?>
+
 </section>
 <script src="../modules/login.module.js"></script>

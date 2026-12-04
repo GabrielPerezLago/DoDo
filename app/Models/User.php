@@ -19,28 +19,28 @@ class User
     }
 
 
-    public function findByEmail(string $email): array
+    public function findByEmail(string $email): ?array
     {
-        return self::$collection
-            ->findOne(['email' => $email])
-            ->toArray();
+        $user = self::$collection
+            ->findOne(['email' => $email]);
+
+        return $user?->getArrayCopy();
     }
 
-    final public function findById(int $_id): ?array
+    final public function findById(string|ObjectId $_id): ?array
     {
-        return self::$collection->findOne(['_id' => new ObjectId($_id)]);
+        return self::$collection->findOne(['_id' => $_id instanceof ObjectId ? $_id : new ObjectId($_id)]);
     }
 
     public function createAndGet(string $name, string $email, string $password)
     {
-        if (self::isCollectionNull()) return null;
 
         $email = strtolower(trim($email));
 
         if ($this->findByEmail($email))
             throw new RuntimeException('El usuario ya existe');
 
-        $response = self::$userCollection->insertOne([
+        $response = self::$collection->insertOne([
             'name' => trim($name),
             'email' => $email,
             'password' => password_hash($password, PASSWORD_DEFAULT),
@@ -48,12 +48,6 @@ class User
 
         return $this->findById($response->getInsertedId());
 
-    }
-
-
-    private static function isValidEmail(string $email): bool
-    {
-        return filter_var($email, FILTER_VALIDATE_EMAIL);
     }
 
 

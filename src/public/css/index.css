@@ -1,4 +1,5 @@
 @import url(form.css);
+@import url(home.page.css);
 :root
 {
     --primary-color: #000000;
@@ -20,6 +21,7 @@ header  {
 
 .bg-this-secondary {
     background-color: var(--secondary-color) !important;
+
 }
 
 .header-container

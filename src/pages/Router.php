@@ -47,7 +47,9 @@ class Router
     private static function sessionInitFilter(string $path): string|false
     {
         if ($path === '') return false;
-        $session = $_SESSION['email'] ?? false;
+
+        if (session_status() === PHP_SESSION_NONE) return false;
+        else $session = isset($_SESSION['email']) ;
 
         if (!$session)
             return '/login';

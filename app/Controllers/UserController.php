@@ -14,54 +14,50 @@ class UserController
         self::$model = new User();
     }
 
-    public function login(string $email, string $password): ?array
+    public function login(string $email, string $password): ?string
     {
         if (self::$model == null)
             throw new RuntimeException('Error al intentar conectar a la base de datos.');
 
         if (!self::isEmailValid($email))
-            return ['email' => 'El email no es valido'];
+            return 'El email no es valido';
 
 
         $user = self::$model->findByEmail($email);
-
         if (!$user || $user === null)
-            return ['email' => 'El usuario no existe '];
+            return 'El usuario no existe';
 
         if (!password_verify($password, $user['password']))
-            return ['password' => 'La contraseña no es valida'];
+            return 'La contraseña no es valida';
 
-        if (session_status() === PHP_SESSION_NONE)
-            session_start();
-        else
-            session_regenerate_id(true);
+        session_regenerate_id(true);
 
-        $_SESSION['id'] = $user['id'];
+        $_SESSION['id'] = $user['_id'];
         $_SESSION['email'] = $user['email'];
-
-
-
+        $_SESSION['name'] = $user['name'];
         return null;
 
     }
 
-    public function register(string $name, string $email, string $password)
+    public function register(string $name, string $email, string $password): ?string
     {
+        if (!self::isEmailValid($email)) return 'El email no es valido';
+
         $user = self::$model->findByEmail($email);
-        if ($user !== []) return;
+        if ($user !== null) return 'El usuario ya existe';
 
         $user = self::$model
             ->createAndGet($name, $email, $password);
-        if (is_null($user)) return;
+        if (is_null($user)) return 'No Se ha podido crear el usuario';
 
-        session_status() === PHP_SESSION_NONE
-            ? session_start()
-            : session_regenerate_id(true);
 
-        $_SESSION['rol'] = $user['rol'];
+        session_regenerate_id(true);
+
         $_SESSION['email'] = $user['email'];
-        $_SESSION['user_id'] = $user['_id'];
-        $_SESSION['username'] = $user['name'];
+        $_SESSION['id'] = $user['_id'];
+        $_SESSION['name'] = $user['name'];
+
+        return null;
     }
 
 

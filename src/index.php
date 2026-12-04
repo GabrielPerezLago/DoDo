@@ -1,17 +1,18 @@
 <?php
 
 ob_start();
+session_start();
     require_once __DIR__ . "/../vendor/autoload.php";
     require_once __DIR__ . "/../src/pages/Router.php";
     use src\pages\Router;
 
-    if (session_status() !== PHP_SESSION_NONE)
-        $page = "/login";
-    else if (!isset($_GET['page']) || empty($_GET['page']))
-        $page = "/login";
-    else
-        $page = $_GET['page'];
 
+    if (!isset($_SESSION['email']) || $_SESSION['email'] === '')
+        $page = '/login';
+    else if (isset($_GET['page'] ) && $_GET['page'] !== '')
+        $page = $_GET['page'];
+    else
+        $page = '/';
 
     $router = new Router();
 ?>
@@ -34,6 +35,7 @@ ob_start();
             <a href="" class="nav-item">Inicio</a>
             <a href="" class="nav-item">Proyectos</a>
             <a href="" class="nav-item">Login</a>
+            <a href="" class="nav-item"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] ?? 'Invitado' : ''; ?></a>
         </nav>
     </header>
     <main class="">
