@@ -1,20 +1,20 @@
 <?php
 
 namespace App\Controllers;
-use App\Models\Proyecto;
+use App\Models\Proyect;
 
 class ProyectController
 {
-    private static ?Proyecto $proyecto = null;
+    private static ?Proyect $proyect = null;
     public function __construct()
     {
-        self::$proyecto = new Proyecto();
+        self::$proyect = new Proyect();
     }
 
 
     public function list(): ?array
     {
-        return self::$proyecto->getAll();
+        return self::$proyect->getAll();
     }
 
 

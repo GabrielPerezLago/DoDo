@@ -26,7 +26,7 @@ export const kanvanColumn = (type, tasksArray) => {
 }
 
 
-function task(type) {
+function task(type, task) {
 
     const btn = document.createElement('button')
     btn.draggable = true

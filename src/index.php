@@ -33,7 +33,7 @@ session_start();
         </h1>
         <nav class="navigation sp-2 mx-2">
             <a href="" class="nav-item">Inicio</a>
-            <a href="" class="nav-item">Proyectos</a>
+            <a href="?page=/" class="nav-item">Proyectos</a>
             <a href="" class="nav-item">Login</a>
             <a href="" class="nav-item"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] ?? 'Invitado' : ''; ?></a>
         </nav>

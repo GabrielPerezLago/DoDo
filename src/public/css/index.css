@@ -1,5 +1,6 @@
 @import url(form.css);
 @import url(home.page.css);
+@import url(buttons.css);
 :root
 {
     --primary-color: #000000;
@@ -17,6 +18,10 @@ body {
 
 header  {
     background-color: var(--secondary-color) !important;
+}
+
+a {
+    text-decoration: none !important;
 }
 
 .bg-this-secondary {

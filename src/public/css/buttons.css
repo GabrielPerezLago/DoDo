@@ -4,3 +4,17 @@
     border: 0.5rem solid gray;
     padding: 0.5rem;
 }
+
+.btn-eclipse {
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    background-color: var(--secondary-color) !important;
+    border: none;
+    box-shadow: 0 0 0.2rem var(--text-color);
+    border-radius: 1rem;
+}
+
+.btn-eclipse:hover {
+    box-shadow: 0 0 0.6rem var(--tertiary-color);
+    scale: 1.01;
+}

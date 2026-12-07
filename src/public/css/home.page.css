@@ -2,7 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 90vh;
+    height: 60vh;
     flex-wrap: wrap;
     gap: 2rem;
 }
@@ -17,6 +17,9 @@
     min-width: 30%;
     box-shadow: 0 0 0.1rem var(--text-color);
     cursor: pointer;
+}
+.proyect-container a {
+    text-decoration: none !important;
 }
 
 .proyect-container:hover {

@@ -10,7 +10,7 @@ export async function getProyectos(){
     const json = await response.json()
 
     if (!response.ok)
-        return 'Error: No se ha podido cargar los proyectos'
+        return 'Error: No se ha podido listar los proyectos'
 
     console.log(json)
     return  json.data ?? [];

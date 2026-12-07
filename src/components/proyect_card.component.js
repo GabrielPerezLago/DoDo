@@ -1,5 +1,5 @@
 export const proyectCard = (proyectObj) => {
-    const article = document.createElement('article')
+    const article = document.createElement('a')
     article.classList.add('proyect-container', 'p-3')
 
     const ttl = document.createElement('h2')
@@ -38,5 +38,6 @@ export const proyectCard = (proyectObj) => {
     contentContainer.appendChild(componentsContainers)
     const children = [ttl, contentContainer]
     children.forEach(child => article.appendChild(child))
+    article.href='?page=/table&proyect=' + proyectObj._id.$oid
     return article
 }

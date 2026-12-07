@@ -10,7 +10,7 @@ class Router
         $this->routes = [
             '/' => __DIR__ .'/home.page.php',
             '/login' =>  __DIR__ . '/login.page.php',
-            '/proyect' =>  __DIR__ . '/table.page.php',
+            '/table' =>  __DIR__ . '/table.page.php',
         ];
 
     }

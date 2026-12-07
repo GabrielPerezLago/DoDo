@@ -6,7 +6,7 @@ use MongoDB\Collection;
 use MongoDB\BSON\ObjectId;
 
 
-class Proyecto
+class Proyect
 {
     private const DOC_NAME = 'proyects';
     private static ?Collection $collection = null;
