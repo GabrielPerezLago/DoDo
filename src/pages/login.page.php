@@ -5,12 +5,6 @@
 
     $errors = [];
 
-    // if (isset($_SESSION['email']) || $_SESSION['email'] !== '')
-    // {
-    //     header('Location: ?page=/');
-    //     exit();
-    // }
-
     if ($_SERVER['REQUEST_METHOD'] === 'POST')
     {
         $type = $_POST['type'] ?? '';

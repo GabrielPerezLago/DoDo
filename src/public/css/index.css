@@ -104,3 +104,7 @@ a {
 .pointer {
     cursor: pointer;
 }
+
+body.rounded {
+    border-radius: 2rem;
+}

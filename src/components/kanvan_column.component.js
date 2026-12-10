@@ -1,15 +1,14 @@
 
 
-export const kanvanColumn = (types, tasksArray) => {
-    const conainer = document.createElement('article')
-    conainer.className = 'row g-3'
-
+export const kanvanColumn = (types, tasksArray, author= null) => {
+    // Contenedor Principl
+    const container = document.createElement('article')
+    container.className = 'row justify-content-center gap-5 p-3'
+    let children = []
     types.forEach(type => {
 
-
-
         const sectionTable = document.createElement('section')
-        sectionTable.className =  `col-md-5 col-lg-3 border border-${type} rounded p-2`
+        sectionTable.className =  `col-md-12 col-lg-2  border border-${type} rounded p-2`
 
         const title = document.createElement('h4')
         title.textContent = calcTitleOrId(type)
@@ -18,40 +17,47 @@ export const kanvanColumn = (types, tasksArray) => {
         const table = document.createElement('article')
         table.id = calcTitleOrId(type, "id")
         table.dataset.valid = 'true'
-        table.classList.add('k-table','flex-center', 'flex-column', 'border', 'border-' +type,'rounded', 'p-2', 'gap-3')
-        table.appendChild(task(type))
+        table.dataset.type = type
+        table.classList.add('k-table','flex-center', 'flex-column', 'border', 'border-' +type,'rounded', 'p-4', 'gap-3')
+        table.appendChild(createTask(type))
 
-        tasksArray.forEach(task => task)
+        tasksArray.forEach(task => {
+            if (task.type !== calcTypeTaskByTypeKanvan(type)) return
+            table.appendChild(createTask(type, task, author))
+        })
 
+        const elems = [title,table]
+        elems.forEach(elem => sectionTable.appendChild(elem))
+        children.push(sectionTable)
     })
-
-
-
-
-
-
-
-
-    const children = [title,table]
     children.forEach(child => container.appendChild(child))
-
-
     return container
 
 }
 
 
-function task(type, task = null) {
-
+function createTask(type, task = null, author = null) {
     const btn = document.createElement('button')
-    btn.draggable = true
-    btn.classList.add('draggable', 'btn', 'btn-outline-'+type,  'w-100', 'flex-center', 'py-2')
 
-    if (task === null)
+    btn.className = `btn w-100 flex-center py-2`
+
+
+    if (task === null) {
         btn.innerHTML = addIcon
-
+        btn.classList.add(`btn-outline-${type}`)
+        btn.draggable = false
+        return btn
+    }
+    btn.classList.add(`btn-${type}`, `draggable`)
+    btn.dataset.task = task._id.$oid
+    btn.draggable = author !== null && author === task.author
+    btn.textContent = task.title
 
     return btn
+}
+
+export function updateTask(type, btn) {
+    btn.className = `btn btn-${type} draggable w-100 flex-center py-2`
 }
 
 const addIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-patch-plus-fill" viewBox="0 0 16 16">\n' +
@@ -67,8 +73,11 @@ function calcTitleOrId(type, calc = 'title') {
     }
 }
 
-function calcTypeTaskByTypeKanvan(kanvanType) {
+export function calcTypeTaskByTypeKanvan(kanvanType) {
     switch (kanvanType) {
-
+        case 'primary': return 'DOING';
+        case 'secondary': return  'IDEA';
+        case 'warning': return 'TODO';
+        case 'success': return 'DONE';
     }
 }

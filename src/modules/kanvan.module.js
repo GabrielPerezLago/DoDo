@@ -1,19 +1,19 @@
 
-import { kanvanColumn } from '../components/kanvan_column.component.js'
-import { getTasks } from '../services/tasks.dao.js'
+import {calcTypeTaskByTypeKanvan, kanvanColumn, updateTask} from '../components/kanvan_column.component.js'
+import {getTasks, updateTypeTask} from '../services/tasks.dao.js'
 
+
+let draggedElem
 window.addEventListener(
     'load',
     async () => {
         const container = document.getElementById('kanvan_view')
-        const proyect = container
-                                .dataset
-                                .proyect
+        const email = container.dataset.mail
+        const proyect = container.dataset.proyect
         const tasks = await getTasks(proyect)
-        console.log(tasks)
         const types = ['secondary', 'warning', 'primary', 'success']
-
-        container.appendChild(kanvanColumn(type, tasks))
+        const table = kanvanColumn(types, tasks, email)
+        container.appendChild(table)
 
 
 
@@ -23,10 +23,13 @@ window.addEventListener(
         const done = document.getElementById('k-done')
 
 
-        document
-            .querySelectorAll('.k-table')
+        document.querySelectorAll('.k-table')
             .forEach( task => {
-                task.addEventListener('dragstart', (event) => {
+                task.addEventListener('dragstart', event => {
+                    const btn = event.target.closest('button.draggable')
+                    if (!btn) return
+
+                    draggedElem = btn
                     event.dataTransfer.setData('text/plain', 'draggable')
                 })
             })
@@ -35,20 +38,23 @@ window.addEventListener(
         containers.forEach(container => {
 
             container.addEventListener('dragover', event => {
-                console.log('dragOver ..');
                 if (container.dataset.valid === 'true') {
-                    console.log('es valido')
                     event.preventDefault()
                 }
             })
 
             container.addEventListener('drop', event => {
                 event.preventDefault()
-                if (container.dataset.valid === 'true') {
-                    const btn = document.querySelector('.draggable')
-                    container.appendChild(btn)
-                    console.log('Drtopeado')
-                }
+                if (container.dataset.valid !== 'true') return
+                if (!draggedElem) return
+
+                const type = container.dataset.type
+
+                updateTask(type, draggedElem)
+
+                container.appendChild(draggedElem)
+
+                updateTypeTask(draggedElem.dataset.task, calcTypeTaskByTypeKanvan(type))
             })
         })
     }
