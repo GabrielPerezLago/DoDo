@@ -10,12 +10,11 @@ window.addEventListener(
                                 .dataset
                                 .proyect
         const tasks = await getTasks(proyect)
-
+        console.log(tasks)
         const types = ['secondary', 'warning', 'primary', 'success']
 
-        for (const type of types) {
-            container.appendChild(kanvanColumn(type, tasks))
-        }
+        container.appendChild(kanvanColumn(type, tasks))
+
 
 
         const idea = document.getElementById('k-idea')

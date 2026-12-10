@@ -1,20 +1,35 @@
 
 
-export const kanvanColumn = (type, tasksArray) => {
+export const kanvanColumn = (types, tasksArray) => {
+    const conainer = document.createElement('article')
+    conainer.className = 'row g-3'
 
-    const container = document.createElement('section')
-    container.classList.add('col-md-5', 'col-lg-3', 'border', 'border-'+type, 'rounded', 'p-2')
-
-    const title = document.createElement('h4')
-    title.textContent = calcTitleOrId(type)
-    title.classList.add('text-center')
+    types.forEach(type => {
 
 
-    const table = document.createElement('article')
-    table.id = calcTitleOrId(type, "id")
-    table.dataset.valid = 'true'
-    table.classList.add('k-table','flex-center', 'flex-column', 'border', 'border-' +type,'rounded', 'p-2', 'gap-3')
-    table.appendChild(task(type))
+
+        const sectionTable = document.createElement('section')
+        sectionTable.className =  `col-md-5 col-lg-3 border border-${type} rounded p-2`
+
+        const title = document.createElement('h4')
+        title.textContent = calcTitleOrId(type)
+        title.classList.add('text-center')
+
+        const table = document.createElement('article')
+        table.id = calcTitleOrId(type, "id")
+        table.dataset.valid = 'true'
+        table.classList.add('k-table','flex-center', 'flex-column', 'border', 'border-' +type,'rounded', 'p-2', 'gap-3')
+        table.appendChild(task(type))
+
+        tasksArray.forEach(task => )
+
+    })
+
+
+
+
+
+
 
 
     const children = [title,table]
@@ -26,13 +41,16 @@ export const kanvanColumn = (type, tasksArray) => {
 }
 
 
-function task(type, task) {
+function task(type, task = null) {
 
     const btn = document.createElement('button')
     btn.draggable = true
     btn.classList.add('draggable', 'btn', 'btn-outline-'+type,  'w-100', 'flex-center', 'py-2')
 
-    btn.innerHTML = addIcon
+    if (task === null)
+        btn.innerHTML = addIcon
+
+
     return btn
 }
 
@@ -46,5 +64,11 @@ function calcTitleOrId(type, calc = 'title') {
         case 'warning': return calc === 'id' ? 'k-todo' :'To Do'; break;
         case 'primary': return calc === 'id' ? 'k-doing' : 'Doing'; break;
         case  'success': return calc === 'id' ? 'k-done' : 'Done'; break;
+    }
+}
+
+function calcTypeTaskByTypeKanvan(kanvanType) {
+    switch (kanvanType) {
+
     }
 }

@@ -44,18 +44,19 @@ class UserController
         if (!self::isEmailValid($email)) return 'El email no es valido';
 
         $user = self::$model->findByEmail($email);
-        if ($user !== null) return 'El usuario ya existe';
+        if ($user !== []) return 'El usuario ya existe';
 
         $user = self::$model
             ->createAndGet($name, $email, $password);
-        if (is_null($user)) return 'No Se ha podido crear el usuario';
+        if ($user === [] || $user === null) return 'No Se ha podido crear el usuario';
 
+        print_r($user);
 
         session_regenerate_id(true);
 
-        $_SESSION['email'] = $user['email'];
-        $_SESSION['id'] = $user['_id'];
-        $_SESSION['name'] = $user['name'];
+        $_SESSION['email'] = $user[0]['email'] ?? '';
+        $_SESSION['id'] = (string) $user[0]['_id']?? '';
+        $_SESSION['name'] = $user[0]['name'] ?? '';
 
         return null;
     }

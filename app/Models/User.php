@@ -19,17 +19,18 @@ class User
     }
 
 
-    public function findByEmail(string $email): ?array
+    public function findByEmail(string $email): array
     {
         $user = self::$collection
-            ->findOne(['email' => $email]);
-
-        return $user?->getArrayCopy();
+            ->find(['email' => $email]);
+        return  $user->toArray();
     }
 
     final public function findById(string|ObjectId $_id): ?array
     {
-        return self::$collection->findOne(['_id' => $_id instanceof ObjectId ? $_id : new ObjectId($_id)]);
+        return self::$collection
+            ->find(['_id' => $_id instanceof ObjectId ? $_id : new ObjectId($_id)])
+            ->toArray();
     }
 
     public function createAndGet(string $name, string $email, string $password)
@@ -37,7 +38,7 @@ class User
 
         $email = strtolower(trim($email));
 
-        if ($this->findByEmail($email))
+        if ($this->findByEmail($email) !== [])
             throw new RuntimeException('El usuario ya existe');
 
         $response = self::$collection->insertOne([

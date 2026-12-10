@@ -7,7 +7,7 @@
 
     $proyectId = $_GET['proyect'];
 ?>
-<section class="color-text row p-3 gap-2" id="kanvan_view" data-proyect="<?php echo $proyectId; ?>">
+<section class="color-text container-fluid" id="kanvan_view" data-proyect="<?php echo $proyectId; ?>">
 </section>
 <script src="../modules/kanvan.module.js" type="module"></script>
 
