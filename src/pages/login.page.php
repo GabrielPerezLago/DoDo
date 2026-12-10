@@ -5,11 +5,11 @@
 
     $errors = [];
 
-    if (isset($_SESSION['email']) || $_SESSION['email'] !== null)
-    {
-        header('Location: ?page=/');
-        exit();
-    }
+    // if (isset($_SESSION['email']) || $_SESSION['email'] !== '')
+    // {
+    //     header('Location: ?page=/');
+    //     exit();
+    // }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST')
     {

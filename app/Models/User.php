@@ -21,16 +21,16 @@ class User
 
     public function findByEmail(string $email): array
     {
-        $user = self::$collection
-            ->find(['email' => $email]);
-        return  $user->toArray();
+        $user_document =  self::$collection
+            ->findOne(['email' => $email]);
+        return self::docToArray($user_document);
     }
 
     final public function findById(string|ObjectId $_id): ?array
     {
-        return self::$collection
-            ->find(['_id' => $_id instanceof ObjectId ? $_id : new ObjectId($_id)])
-            ->toArray();
+        $user = self::$collection
+            ->findOne(['_id' => $_id instanceof ObjectId ? $_id : new ObjectId($_id)]);
+        return self::docToArray($user);
     }
 
     public function createAndGet(string $name, string $email, string $password)
@@ -50,6 +50,12 @@ class User
         return $this->findById($response->getInsertedId());
 
     }
+
+    private static function docToArray($doc): array
+    {
+        return json_decode(json_encode($doc), true);
+    }
+
 
 
 }

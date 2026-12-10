@@ -24,6 +24,8 @@ class UserController
 
 
         $user = self::$model->findByEmail($email);
+
+        print_r($user);
         if (!$user || $user === null)
             return 'El usuario no existe';
 
@@ -67,4 +69,5 @@ class UserController
         return filter_var($email, FILTER_VALIDATE_EMAIL);
     }
 
+    
 }

@@ -21,7 +21,7 @@ export const kanvanColumn = (types, tasksArray) => {
         table.classList.add('k-table','flex-center', 'flex-column', 'border', 'border-' +type,'rounded', 'p-2', 'gap-3')
         table.appendChild(task(type))
 
-        tasksArray.forEach(task => )
+        tasksArray.forEach(task => task)
 
     })
 
