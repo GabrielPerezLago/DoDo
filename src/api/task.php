@@ -6,11 +6,24 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 use App\Controllers\TaskController;
 
 
-if (!isset($_GET['action'])) {
-    response(400, ['No Actions Sended']);
-}
 
-$action = $_GET['action'];
+
+$data = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST')
+    $data = json_decode(file_get_contents('php://input'), true) ?? [];
+
+
+$action = $_GET['action'] 
+            ?? $_POST['action'] 
+            ?? $data['action'] 
+            ?? null;
+
+
+if ($action === null) 
+        response(404, [
+            'Errror' => 'No action sended'
+        ]);
+
 
 
 try
@@ -18,7 +31,7 @@ try
     $controller = new TaskController();
 
     if ($action === 'list' && isset($_GET['proyect']))
-    {
+    {   
         $tasks = $controller->listByProyect((string) $_GET['proyect']);
         response(200, [
             'ok' => true,
@@ -27,10 +40,9 @@ try
     }
 
 
-    if ($action === 'update-type' && (isset($_GET['task']) && isset($_GET['type'])))
+    if ($action === 'update-type' && (isset($data['task']) && isset($data['type'])))
     {
-        echo 'Entra en el update';
-        $resp = $controller->updateType((string) $_GET['task'], (string) $_GET['type']);
+        $resp = $controller->updateType((string) $data['task'], (string) $data['type']);
 
         if (array_key_exists('200', $resp))
 

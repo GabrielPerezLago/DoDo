@@ -22,7 +22,7 @@ class TaskController
     {
         if (self::$task->findById($_id)  === []) return ['404' => 'La tarea no existe'];
 
-        $updated = self::updateType($_id, $type);
+        $updated = self::$task->updateTypeTask($_id, $type);
 
         return $updated ? ['200' => 'La tarea ha sido editada'] : ['404' => 'No se ha podido editar la tarea'];
     }
