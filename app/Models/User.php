@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Database\MongoConnect;
 use MongoDB\Collection;
 use MongoDB\BSON\ObjectId;
+use MongoDB\Builder\Expression\ObjectToArrayOperator;
 
 class User
 {
@@ -50,6 +51,20 @@ class User
         return $this->findById($response->getInsertedId());
 
     }
+
+    public function listWhereImNot(string $user) {
+        $cursor = self::$collection->find(
+            ['_id' => [
+                '$ne' => new ObjectId($user),
+                ]
+            ],
+            [
+                'projection' => ['password' => 0],
+            ]
+        );
+
+        return $cursor->toArray();
+    } 
 
     private static function docToArray($doc): array
     {

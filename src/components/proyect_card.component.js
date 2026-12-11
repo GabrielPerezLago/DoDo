@@ -38,6 +38,6 @@ export const proyectCard = (proyectObj) => {
     contentContainer.appendChild(componentsContainers)
     const children = [ttl, contentContainer]
     children.forEach(child => article.appendChild(child))
-    article.href='?page=/table&proyect=' + proyectObj._id.$oid
+    article.href='?page=/table&proyect=' + proyectObj._id.$oid + '&p-name=' + proyectObj.name
     return article
 }

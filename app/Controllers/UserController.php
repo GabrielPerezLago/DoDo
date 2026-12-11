@@ -63,6 +63,11 @@ class UserController
         return null;
     }
 
+    public function list(string $user)
+    {
+        return self::$model->listWhereImNot($user);
+    }
+
 
     private static function isEmailValid(string $email): bool
     {

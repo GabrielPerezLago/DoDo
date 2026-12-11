@@ -1,6 +1,6 @@
 
 export async function getProyectos(){
-    const response = await fetch('/api/proyectos.php', {
+    const response = await fetch('/api/proyectos.php/?action=list', {
         credentials: 'same-origin',
         headers: {
             'Accept': 'application/json'
@@ -15,4 +15,11 @@ export async function getProyectos(){
     console.log(json)
     return  json.data ?? [];
 
+}
+
+export async function shareProyecto(proyectId, userEmial) {
+    const resp = await fetch(
+        `/api/proyectos.php/?action=share&proyect=${proyectId}&colab=${userEmial}`
+    )
+    
 }

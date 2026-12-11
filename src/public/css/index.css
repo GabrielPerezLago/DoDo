@@ -24,6 +24,10 @@ a {
     text-decoration: none !important;
 }
 
+.text-title {
+    color: var(--text-color) !important;
+}
+
 .bg-this-secondary {
     background-color: var(--secondary-color) !important;
 
@@ -85,6 +89,10 @@ a {
     color: var(--text-color) !important;
 }
 
+.text-white-lg {
+    color: var(--text-color-hover) !important;
+}
+
 .btn-this-primary
 {
     background-color: var(--tertiary-color);
@@ -107,4 +115,8 @@ a {
 
 body.rounded {
     border-radius: 2rem;
+}
+
+.italic {
+    font-style: italic;
 }

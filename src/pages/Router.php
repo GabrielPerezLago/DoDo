@@ -11,6 +11,8 @@ class Router
             '/' => __DIR__ .'/home.page.php',
             '/login' =>  __DIR__ . '/login.page.php',
             '/table' =>  __DIR__ . '/table.page.php',
+            '/share' => __DIR__ . '/share.page.php',
+            '/logout' => __DIR__ . '/logout.php'
         ];
 
     }

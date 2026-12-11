@@ -57,6 +57,9 @@ window.addEventListener(
                 updateTypeTask(draggedElem.dataset.task, calcTypeTaskByTypeKanvan(type))
             })
         })
+
+        
+        
     }
 )
 
